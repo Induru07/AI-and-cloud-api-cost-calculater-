@@ -1,0 +1,5 @@
+# CloudCostSol (cloudcostsol.tech) — Authorized Digital Sellers (ads.txt)
+# After Google AdSense approval, uncomment the line below and replace pub-0000000000000000
+# with your 16-digit AdSense Publisher ID (note: omit the "ca-" prefix in ads.txt):
+#
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

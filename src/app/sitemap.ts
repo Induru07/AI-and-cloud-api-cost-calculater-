@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
 import { pricingData } from "@/lib/pricing";
 import { COMPARISONS } from "@/lib/comparisons";
+import { siteConfig } from "@/lib/site-config";
+
+// Required for `output: "export"` (static /out build)
+export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://cloudtokencalc.com";
+  const baseUrl = siteConfig.url;
   const lastModified = new Date(pricingData.lastUpdated);
 
   const coreRoutes: MetadataRoute.Sitemap = [
@@ -41,5 +44,38 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...coreRoutes, ...comparisonRoutes];
+  const trustRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/about`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/methodology`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/privacy-policy`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+  ];
+
+  return [...coreRoutes, ...comparisonRoutes, ...trustRoutes];
 }

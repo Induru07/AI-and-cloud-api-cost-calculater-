@@ -5,26 +5,24 @@ import { LastVerifiedBadge } from "@/components/LastVerifiedBadge";
 import { AdSlot } from "@/components/AdSlot";
 import { LLMCostCalculatorClient } from "@/components/calculators/LLMCostCalculatorClient";
 import { pricingData } from "@/lib/pricing";
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://cloudtokencalc.com";
+import { siteConfig } from "@/lib/site-config";
 
 export function generateMetadata(): Metadata {
   const title =
     "LLM API Cost Calculator — Compare OpenAI, Claude, Gemini & DeepSeek Pricing";
   const description =
     "Free LLM API token cost calculator. Forecast per-1,000 request, monthly, and annual spend across OpenAI GPT-4o, Anthropic Claude 3.7, Google Gemini 2.5, DeepSeek-R1, and Llama 3.3 with prompt caching and Batch API discounts.";
-  const canonicalUrl = `${siteUrl}/llm-api-cost-calculator`;
+  const canonicalUrl = `${siteConfig.url}/llm-api-cost-calculator`;
 
   return {
     title,
     description,
-    alternates: { canonical: "/llm-api-cost-calculator" },
+    alternates: { canonical: canonicalUrl },
     openGraph: {
       title,
       description,
       url: canonicalUrl,
-      siteName: "CloudTokenCalc",
+      siteName: siteConfig.name,
       type: "website",
       locale: "en_US",
     },
@@ -64,8 +62,8 @@ export default function LLMCostCalculatorPage() {
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      name: "CloudTokenCalc LLM API Cost Calculator",
-      url: `${siteUrl}/llm-api-cost-calculator`,
+      name: `${siteConfig.name} LLM API Cost Calculator`,
+      url: `${siteConfig.url}/llm-api-cost-calculator`,
       applicationCategory: "DeveloperApplication",
       operatingSystem: "All",
       offers: {
@@ -103,7 +101,7 @@ export default function LLMCostCalculatorPage() {
           href="/"
           className="hover:text-slate-900 dark:hover:text-slate-200"
         >
-          CloudTokenCalc
+          {siteConfig.name}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
         <span

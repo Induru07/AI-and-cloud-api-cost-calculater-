@@ -5,26 +5,24 @@ import { LastVerifiedBadge } from "@/components/LastVerifiedBadge";
 import { AdSlot } from "@/components/AdSlot";
 import { RAGCostCalculatorClient } from "@/components/calculators/RAGCostCalculatorClient";
 import { pricingData } from "@/lib/pricing";
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://cloudtokencalc.com";
+import { siteConfig } from "@/lib/site-config";
 
 export function generateMetadata(): Metadata {
   const title =
     "RAG & Vector Database Cost Calculator — Embeddings, Pinecone, pgvector & LLM TCO";
   const description =
     "Estimate Year-1 RAG pipeline costs: one-time document embedding, sliding-window chunk overlap, monthly vector database storage (Pinecone, Qdrant, pgvector), and Top-K LLM synthesis.";
-  const canonicalUrl = `${siteUrl}/rag-cost-calculator`;
+  const canonicalUrl = `${siteConfig.url}/rag-cost-calculator`;
 
   return {
     title,
     description,
-    alternates: { canonical: "/rag-cost-calculator" },
+    alternates: { canonical: canonicalUrl },
     openGraph: {
       title,
       description,
       url: canonicalUrl,
-      siteName: "CloudTokenCalc",
+      siteName: siteConfig.name,
       type: "website",
       locale: "en_US",
     },
@@ -64,8 +62,8 @@ export default function RAGCostCalculatorPage() {
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      name: "CloudTokenCalc RAG & Vector Database Cost Calculator",
-      url: `${siteUrl}/rag-cost-calculator`,
+      name: `${siteConfig.name} RAG & Vector Database Cost Calculator`,
+      url: `${siteConfig.url}/rag-cost-calculator`,
       applicationCategory: "DeveloperApplication",
       operatingSystem: "All",
       offers: {
@@ -103,7 +101,7 @@ export default function RAGCostCalculatorPage() {
           href="/"
           className="hover:text-slate-900 dark:hover:text-slate-200"
         >
-          CloudTokenCalc
+          {siteConfig.name}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
         <span

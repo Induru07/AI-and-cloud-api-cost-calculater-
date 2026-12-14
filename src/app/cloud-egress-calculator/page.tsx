@@ -5,26 +5,24 @@ import { LastVerifiedBadge } from "@/components/LastVerifiedBadge";
 import { AdSlot } from "@/components/AdSlot";
 import { CloudEgressCalculatorClient } from "@/components/calculators/CloudEgressCalculatorClient";
 import { pricingData } from "@/lib/pricing";
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://cloudtokencalc.com";
+import { siteConfig } from "@/lib/site-config";
 
 export function generateMetadata(): Metadata {
   const title =
     "Cloud Storage & Bandwidth Egress Calculator — AWS S3, CloudFront, GCS, Azure vs Cloudflare R2 & B2";
   const description =
     "Compare monthly and annual object storage and outbound internet egress costs across AWS S3, AWS CloudFront, Google Cloud Storage, Azure Blob, Cloudflare R2 ($0 egress), and Backblaze B2.";
-  const canonicalUrl = `${siteUrl}/cloud-egress-calculator`;
+  const canonicalUrl = `${siteConfig.url}/cloud-egress-calculator`;
 
   return {
     title,
     description,
-    alternates: { canonical: "/cloud-egress-calculator" },
+    alternates: { canonical: canonicalUrl },
     openGraph: {
       title,
       description,
       url: canonicalUrl,
-      siteName: "CloudTokenCalc",
+      siteName: siteConfig.name,
       type: "website",
       locale: "en_US",
     },
@@ -64,8 +62,8 @@ export default function CloudEgressCalculatorPage() {
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      name: "CloudTokenCalc Cloud Storage & Bandwidth Egress Calculator",
-      url: `${siteUrl}/cloud-egress-calculator`,
+      name: `${siteConfig.name} Cloud Storage & Bandwidth Egress Calculator`,
+      url: `${siteConfig.url}/cloud-egress-calculator`,
       applicationCategory: "DeveloperApplication",
       operatingSystem: "All",
       offers: {
@@ -103,7 +101,7 @@ export default function CloudEgressCalculatorPage() {
           href="/"
           className="hover:text-slate-900 dark:hover:text-slate-200"
         >
-          CloudTokenCalc
+          {siteConfig.name}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
         <span

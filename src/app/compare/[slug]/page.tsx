@@ -12,9 +12,7 @@ import {
   getComparisonBySlug,
 } from "@/lib/comparisons";
 import { pricingData } from "@/lib/pricing";
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://cloudtokencalc.com";
+import { siteConfig } from "@/lib/site-config";
 
 export const dynamicParams = false;
 
@@ -33,18 +31,18 @@ export async function generateMetadata({
     return { title: "Comparison Not Found" };
   }
 
-  const canonicalPath = `/compare/${spec.slug}`;
+  const canonicalUrl = `${siteConfig.url}/compare/${spec.slug}`;
   return {
     title: spec.metaTitle,
     description: spec.metaDescription,
     alternates: {
-      canonical: canonicalPath,
+      canonical: canonicalUrl,
     },
     openGraph: {
       title: spec.metaTitle,
       description: spec.metaDescription,
-      url: `${siteUrl}${canonicalPath}`,
-      siteName: "CloudTokenCalc",
+      url: canonicalUrl,
+      siteName: siteConfig.name,
       type: "article",
       locale: "en_US",
     },
@@ -73,7 +71,7 @@ export default async function ComparisonPage({
       "@context": "https://schema.org",
       "@type": "WebApplication",
       name: spec.h1,
-      url: `${siteUrl}/compare/${spec.slug}`,
+      url: `${siteConfig.url}/compare/${spec.slug}`,
       applicationCategory: "DeveloperApplication",
       operatingSystem: "All",
       offers: {
@@ -111,7 +109,7 @@ export default async function ComparisonPage({
           href="/"
           className="hover:text-slate-900 dark:hover:text-slate-200"
         >
-          CloudTokenCalc
+          {siteConfig.name}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
         <Link

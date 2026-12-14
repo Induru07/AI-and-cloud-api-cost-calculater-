@@ -14,6 +14,7 @@ import { QuickLLMComparison } from "@/components/QuickLLMComparison";
 import { AdSlot } from "@/components/AdSlot";
 import { pricingData } from "@/lib/pricing";
 import { COMPARISONS } from "@/lib/comparisons";
+import { siteConfig } from "@/lib/site-config";
 
 const CALCULATOR_CARDS = [
   {
@@ -64,7 +65,8 @@ export default function HomePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: "CloudTokenCalc",
+    name: siteConfig.name,
+    url: siteConfig.url,
     applicationCategory: "DeveloperApplication",
     operatingSystem: "All",
     offers: {
@@ -102,7 +104,7 @@ export default function HomePage() {
             </span>
           </h1>
           <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-            CloudTokenCalc is a fast, zero-signup developer FinOps reference.
+            {siteConfig.name} is a fast, zero-signup developer FinOps reference.
             Benchmark per-1M token rates, prompt caching discounts, vector
             embedding ingestion, and multi-terabyte cloud bandwidth tiers before
             shipping to production.

@@ -1,0 +1,59 @@
+name: Weekly LLM Pricing Sync
+
+on:
+  schedule:
+    # Runs every Monday at 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-pricing:
+    name: Sync & Validate LLM API Pricing
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync live LLM API pricing
+        run: npm run sync:pricing
+
+      - name: Verify TypeScript & Next.js production build
+        run: npm run build
+
+      - name: Open Pull Request if pricing.json changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore: update LLM API pricing"
+          title: "chore: update LLM API pricing"
+          body: |
+            ## Automated Weekly LLM Pricing Sync
+
+            This PR updates `/src/data/pricing.json` with verified public pay-as-you-go token rates fetched from OpenRouter / LiteLLM.
+
+            ### Safety Checks Passed
+            - Schema & positive-number validation (`npm run sync:pricing`)
+            - Preserved `embeddingModels`, `cloudStorageProviders`, and `vectorDbTiers` untouched
+            - Full Next.js static & SSG production build (`npm run build`)
+
+            Please review the diff in `src/data/pricing.json` before merging.
+          branch: chore/automated-pricing-sync
+          delete-branch: true
+          labels: |
+            pricing
+            automated

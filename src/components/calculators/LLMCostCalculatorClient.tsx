@@ -20,6 +20,7 @@ import {
   pricingData,
   type LLMModelPricing,
 } from "@/lib/pricing";
+import { siteConfig } from "@/lib/site-config";
 
 /* ------------------------------------------------------------------ */
 /* Provider groups                                                     */
@@ -366,7 +367,7 @@ export function LLMCostCalculatorClient({
     const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
     const header = ["Model", "Provider", "Input $/1M", "Cached Input $/1M", "Output $/1M", "Cost per 1K Requests", "Monthly Cost", "Annual Cost"];
     const meta = [
-      `# CloudTokenCalc LLM API cost export — pricing verified ${pricingData.lastUpdated}`,
+      `# ${siteConfig.name} (${siteConfig.domain}) LLM API cost export — pricing verified ${pricingData.lastUpdated}`,
       `# Input tokens/req: ${inputTokens}; Output tokens/req: ${outputTokens}; Requests/month: ${monthlyRequests}; Cache hit: ${cache}%; Batch API: ${batch ? "on" : "off"}`,
     ];
     const lines = sortedRows.map((r) =>

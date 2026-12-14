@@ -3,15 +3,13 @@ import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://cloudtokencalc.com";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: "CloudTokenCalc — Free AI, LLM Token & Cloud Egress Cost Calculator Hub",
-    template: "%s | CloudTokenCalc",
+    default: `${siteConfig.name} — Free AI, LLM Token & Cloud Egress Cost Calculator Hub`,
+    template: `%s | ${siteConfig.name}`,
   },
   description:
     "Compare OpenAI, Anthropic Claude, Google Gemini, DeepSeek, and Llama API token pricing alongside RAG embedding budgets and AWS S3, Cloudflare R2, and Backblaze B2 egress costs.",
@@ -26,17 +24,17 @@ export const metadata: Metadata = {
     "Cloud FinOps calculator",
   ],
   openGraph: {
-    title: "CloudTokenCalc — Free AI & Cloud API Cost Calculator Hub",
+    title: `${siteConfig.name} — Free AI & Cloud API Cost Calculator Hub`,
     description:
       "Instant per-request and monthly cost projections for LLM APIs, RAG pipelines, and Cloud Storage Egress.",
-    url: siteUrl,
-    siteName: "CloudTokenCalc",
+    url: siteConfig.url,
+    siteName: siteConfig.name,
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "CloudTokenCalc — AI & Cloud API Cost Calculator Hub",
+    title: `${siteConfig.name} — AI & Cloud API Cost Calculator Hub`,
     description:
       "Compare LLM token pricing, prompt caching discounts, RAG vector budgets, and cloud bandwidth egress.",
   },

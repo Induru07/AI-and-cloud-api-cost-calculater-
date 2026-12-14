@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Calculator, Cpu, Database, HardDrive, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { siteConfig } from "@/lib/site-config";
 
 const NAV_ITEMS = [
   {
@@ -41,7 +42,7 @@ export function Header() {
             </span>
             <div className="flex flex-col">
               <span className="text-sm font-bold tracking-tight leading-none">
-                CloudTokenCalc
+                {siteConfig.name}
               </span>
               <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400 leading-tight">
                 API &amp; Egress FinOps Hub

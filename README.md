@@ -1,32 +1,32 @@
-# CloudTokenCalc — AI & Cloud API Cost Calculator Hub
+# CloudCostSol — AI & Cloud API Cost Calculator Hub
+
+Production domain: **https://cloudcostsol.tech**
 
 A fast, SEO-friendly Next.js (App Router) + TypeScript + Tailwind CSS web application for benchmarking LLM API token bills, RAG vector embedding pipelines, and Cloud Object Storage egress tiers.
 
 ## Features
 
-- **Developer-Docs Aesthetic**: Crisp light theme by default with an instant, FOUC-free dark mode toggle (`<meta name="color-scheme">` + Tailwind `.dark`), subtle slate borders, and monospace `tabular-nums` financial outputs.
-- **Centralized Pricing Dataset**: Update [`src/data/pricing.json`](./src/data/pricing.json) (`lastUpdated`, `llmModels`, `embeddingModels`, `cloudStorageProviders`) in one place to refresh every badge, table, and calculator across the site.
-- **Zero-CLS AdSense-Safe `<AdSlot />`**: Renders reserved `min-height` containers (`horizontal`, `rectangle`, `vertical`) in development and automatically switches to live Google AdSense `<ins class="adsbygoogle">` units when `NEXT_PUBLIC_ADSENSE_ID` is set.
-- **Calculators Included**:
-  - `/` — Hub hero, "Pricing Last Verified" badge, calculator cards, and interactive 30-day LLM Quick Comparison widget.
-  - `/llm-api-cost-calculator` — OpenAI, Anthropic, Google Gemini, DeepSeek, and Meta Llama hosted providers with prompt cache hit %, Batch API discounts, and token/word/character unit toggles.
-  - `/rag-cost-calculator` — One-time corpus indexing + recurring monthly query synthesis across OpenAI, Google, Cohere, and Voyage embeddings with chunk overlap and HNSW RAM estimation.
-  - `/cloud-egress-calculator` — AWS S3, CloudFront, Google Cloud Storage, Azure Blob, Cloudflare R2, and Backblaze B2 tiered bandwidth and Class A/B operations comparison.
+- **Centralized Brand & Domain Config**: Update [`src/lib/site-config.ts`](./src/lib/site-config.ts) (`CloudCostSol`, `https://cloudcostsol.tech`, `contact@cloudcostsol.tech`) in one place.
+- **Centralized Pricing Dataset**: Update [`src/data/pricing.json`](./src/data/pricing.json) (`lastUpdated`, `llmModels`, `embeddingModels`, `cloudStorageProviders`, `vectorDbTiers`) or run `npm run sync:pricing`.
+- **Zero-CLS AdSense-Safe `<AdSlot />`**: Renders reserved `min-height` containers in development and switches to live Google AdSense `<ins class="adsbygoogle">` units when `NEXT_PUBLIC_ADSENSE_ID` is defined.
+- **Calculators & Programmatic SEO**:
+  - `/` — Hub hero, "Pricing Last Verified" badge, calculator cards, quick 30-day LLM comparison, and head-to-head benchmark links.
+  - `/llm-api-cost-calculator` — OpenAI, Anthropic, Google Gemini, DeepSeek, and hosted Meta Llama with prompt cache hit %, Batch API discounts, sample prompt token estimator, URL sharing, and CSV export.
+  - `/rag-cost-calculator` — One-time corpus indexing + monthly vector DB storage + Top-K LLM query synthesis and Year-1 TCO chart.
+  - `/cloud-egress-calculator` — AWS S3, CloudFront, Google Cloud Storage, Azure Blob, Cloudflare R2, and Backblaze B2 monthly & annual comparison.
+  - `/compare/[slug]` — Statically generated head-to-head comparison pages.
 
-## Getting Started
+## Development & Build
 
 ```bash
 npm install
 npm run dev
+npm run build
 ```
 
-Open `http://localhost:3000`.
-
-## Enabling Live Google AdSense
-
-Copy `.env.example` to `.env.local` and set your publisher ID:
+## Environment Variables (Vercel / Cloudflare Pages)
 
 ```env
+NEXT_PUBLIC_SITE_URL=https://cloudcostsol.tech
 NEXT_PUBLIC_ADSENSE_ID=ca-pub-XXXXXXXXXXXXXXXX
-NEXT_PUBLIC_SITE_URL=https://yourdomain.com
 ```

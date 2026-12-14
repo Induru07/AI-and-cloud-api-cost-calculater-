@@ -17,6 +17,7 @@ import {
   formatCurrency,
   pricingData,
 } from "@/lib/pricing";
+import { siteConfig } from "@/lib/site-config";
 
 type DocLengthUnit = "words" | "pages";
 
@@ -303,7 +304,7 @@ export function RAGCostCalculatorClient() {
   function downloadCsv() {
     const rows = [
       ["Metric", "Value", "Notes"],
-      ["Pricing Verified", pricingData.lastUpdated, "CloudTokenCalc"],
+      ["Pricing Verified", pricingData.lastUpdated, siteConfig.name],
       ["Documents", String(docs), `${docLength} ${docUnit}/doc`],
       ["Chunk Size & Overlap", `${chunkSize} tokens`, `${overlap}% overlap (${metrics.chunksPerDoc} chunks/doc)`],
       ["Total Indexed Vectors", String(metrics.totalVectors), `${metrics.vectorStorageGb.toFixed(2)} GB estimated footprint`],

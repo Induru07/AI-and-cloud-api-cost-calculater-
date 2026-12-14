@@ -1,14 +1,14 @@
 {
-  "lastUpdated": "2026-12-13",
+  "lastUpdated": "2026-12-14",
   "llmModels": [
     {
       "id": "openai-gpt-4o",
       "provider": "OpenAI",
       "name": "GPT-4o",
       "category": "Flagship Multimodal",
-      "inputPer1M": 2.50,
+      "inputPer1M": 2.5,
       "cachedInputPer1M": 1.25,
-      "outputPer1M": 10.00,
+      "outputPer1M": 10,
       "contextWindow": 128000,
       "batchDiscountPercent": 50,
       "notes": "Automatic prompt caching (50% off cached tokens); 50% Batch API discount."
@@ -20,7 +20,7 @@
       "category": "Fast & Efficient",
       "inputPer1M": 0.15,
       "cachedInputPer1M": 0.075,
-      "outputPer1M": 0.60,
+      "outputPer1M": 0.6,
       "contextWindow": 128000,
       "batchDiscountPercent": 50,
       "notes": "High-volume lightweight tasks with 128K context and Batch API support."
@@ -30,9 +30,9 @@
       "provider": "OpenAI",
       "name": "o3-mini",
       "category": "Reasoning",
-      "inputPer1M": 1.10,
+      "inputPer1M": 1.1,
       "cachedInputPer1M": 0.55,
-      "outputPer1M": 4.40,
+      "outputPer1M": 4.4,
       "contextWindow": 200000,
       "batchDiscountPercent": 50,
       "notes": "STEM & coding reasoning model; output includes internal reasoning tokens."
@@ -42,10 +42,10 @@
       "provider": "OpenAI",
       "name": "GPT-4.1",
       "category": "Long-Context Coding",
-      "inputPer1M": 2.00,
-      "cachedInputPer1M": 0.50,
-      "outputPer1M": 8.00,
-      "contextWindow": 1000000,
+      "inputPer1M": 2,
+      "cachedInputPer1M": 0.5,
+      "outputPer1M": 8,
+      "contextWindow": 1047576,
       "batchDiscountPercent": 50,
       "notes": "1M token context window with 75% cached input discount."
     },
@@ -54,10 +54,10 @@
       "provider": "OpenAI",
       "name": "GPT-4.1 mini",
       "category": "Fast & Efficient",
-      "inputPer1M": 0.40,
-      "cachedInputPer1M": 0.10,
-      "outputPer1M": 1.60,
-      "contextWindow": 1000000,
+      "inputPer1M": 0.4,
+      "cachedInputPer1M": 0.1,
+      "outputPer1M": 1.6,
+      "contextWindow": 1047576,
       "batchDiscountPercent": 50,
       "notes": "Balanced latency and accuracy with 1M context window."
     },
@@ -66,9 +66,9 @@
       "provider": "Anthropic",
       "name": "Claude 3.7 Sonnet",
       "category": "Flagship & Reasoning",
-      "inputPer1M": 3.00,
-      "cachedInputPer1M": 0.30,
-      "outputPer1M": 15.00,
+      "inputPer1M": 3,
+      "cachedInputPer1M": 0.3,
+      "outputPer1M": 15,
       "contextWindow": 200000,
       "batchDiscountPercent": 50,
       "notes": "90% prompt cache read savings; supports extended thinking."
@@ -78,9 +78,9 @@
       "provider": "Anthropic",
       "name": "Claude 3.5 Haiku",
       "category": "Fast & Efficient",
-      "inputPer1M": 0.80,
+      "inputPer1M": 0.8,
       "cachedInputPer1M": 0.08,
-      "outputPer1M": 4.00,
+      "outputPer1M": 4,
       "contextWindow": 200000,
       "batchDiscountPercent": 50,
       "notes": "Sub-second latency with 90% cache read discount."
@@ -90,9 +90,9 @@
       "provider": "Anthropic",
       "name": "Claude Opus 4",
       "category": "Frontier Agentic",
-      "inputPer1M": 15.00,
-      "cachedInputPer1M": 1.50,
-      "outputPer1M": 75.00,
+      "inputPer1M": 15,
+      "cachedInputPer1M": 1.5,
+      "outputPer1M": 75,
       "contextWindow": 200000,
       "batchDiscountPercent": 50,
       "notes": "Maximum capability model for complex autonomous engineering tasks."
@@ -103,8 +103,8 @@
       "name": "Gemini 2.5 Pro",
       "category": "Flagship Reasoning",
       "inputPer1M": 1.25,
-      "cachedInputPer1M": 0.3125,
-      "outputPer1M": 10.00,
+      "cachedInputPer1M": 0.125,
+      "outputPer1M": 10,
       "contextWindow": 1048576,
       "batchDiscountPercent": 50,
       "notes": "Standard tier (<=200K tokens); 1M+ token native multimodal context."
@@ -114,9 +114,9 @@
       "provider": "Google Gemini",
       "name": "Gemini 2.5 Flash",
       "category": "Fast Multimodal",
-      "inputPer1M": 0.15,
-      "cachedInputPer1M": 0.0375,
-      "outputPer1M": 0.60,
+      "inputPer1M": 0.3,
+      "cachedInputPer1M": 0.03,
+      "outputPer1M": 2.5,
       "contextWindow": 1048576,
       "batchDiscountPercent": 50,
       "notes": "High-throughput multimodal workhorse with context caching."
@@ -128,7 +128,7 @@
       "category": "Ultra-Low Cost",
       "inputPer1M": 0.075,
       "cachedInputPer1M": 0.01875,
-      "outputPer1M": 0.30,
+      "outputPer1M": 0.3,
       "contextWindow": 1048576,
       "batchDiscountPercent": 50,
       "notes": "Built for massive scale classification, extraction, and summarization."
@@ -138,10 +138,10 @@
       "provider": "DeepSeek",
       "name": "DeepSeek-V3 (deepseek-chat)",
       "category": "Open-Weights Flagship",
-      "inputPer1M": 0.27,
-      "cachedInputPer1M": 0.07,
-      "outputPer1M": 1.10,
-      "contextWindow": 64000,
+      "inputPer1M": 0.32,
+      "cachedInputPer1M": 0.08288,
+      "outputPer1M": 0.89,
+      "contextWindow": 163840,
       "batchDiscountPercent": 50,
       "notes": "Automatic disk KV context caching; off-peak discounts up to 50%."
     },
@@ -150,10 +150,10 @@
       "provider": "DeepSeek",
       "name": "DeepSeek-R1 (deepseek-reasoner)",
       "category": "Reasoning",
-      "inputPer1M": 0.55,
-      "cachedInputPer1M": 0.14,
-      "outputPer1M": 2.19,
-      "contextWindow": 64000,
+      "inputPer1M": 0.28,
+      "cachedInputPer1M": 0.028,
+      "outputPer1M": 0.42,
+      "contextWindow": 131072,
       "batchDiscountPercent": 50,
       "notes": "Chain-of-thought reasoning with automatic context cache hits."
     },
@@ -186,9 +186,9 @@
       "provider": "Meta Llama (Fireworks AI)",
       "name": "Llama 3.1 8B Instruct",
       "category": "Ultra-Low Cost",
-      "inputPer1M": 0.20,
-      "cachedInputPer1M": 0.20,
-      "outputPer1M": 0.20,
+      "inputPer1M": 0.2,
+      "cachedInputPer1M": 0.2,
+      "outputPer1M": 0.2,
       "contextWindow": 131072,
       "batchDiscountPercent": 50,
       "notes": "Serverless inference via Fireworks AI; 50% offline batch discount."
@@ -229,7 +229,7 @@
       "id": "cohere-embed-v3",
       "provider": "Cohere",
       "name": "embed-english-v3.0 / multilingual-v3.0",
-      "pricePer1M": 0.10,
+      "pricePer1M": 0.1,
       "dimensions": 1024,
       "maxTokens": 512,
       "batchDiscountPercent": 0,
@@ -276,10 +276,26 @@
       "freeStorageGb": 0,
       "freeEgressGb": 100,
       "egressTiers": [
-        { "upToGb": 10240, "pricePerGb": 0.09, "label": "First 10 TB / mo" },
-        { "upToGb": 51200, "pricePerGb": 0.085, "label": "Next 40 TB / mo" },
-        { "upToGb": 153600, "pricePerGb": 0.07, "label": "Next 100 TB / mo" },
-        { "upToGb": null, "pricePerGb": 0.05, "label": "Over 150 TB / mo" }
+        {
+          "upToGb": 10240,
+          "pricePerGb": 0.09,
+          "label": "First 10 TB / mo"
+        },
+        {
+          "upToGb": 51200,
+          "pricePerGb": 0.085,
+          "label": "Next 40 TB / mo"
+        },
+        {
+          "upToGb": 153600,
+          "pricePerGb": 0.07,
+          "label": "Next 100 TB / mo"
+        },
+        {
+          "upToGb": null,
+          "pricePerGb": 0.05,
+          "label": "Over 150 TB / mo"
+        }
       ],
       "classAOpsPer10k": 0.05,
       "classBOpsPer10k": 0.004,
@@ -294,10 +310,26 @@
       "freeStorageGb": 0,
       "freeEgressGb": 1024,
       "egressTiers": [
-        { "upToGb": 10240, "pricePerGb": 0.085, "label": "First 10 TB / mo" },
-        { "upToGb": 51200, "pricePerGb": 0.08, "label": "Next 40 TB / mo" },
-        { "upToGb": 153600, "pricePerGb": 0.06, "label": "Next 100 TB / mo" },
-        { "upToGb": null, "pricePerGb": 0.04, "label": "Over 150 TB / mo" }
+        {
+          "upToGb": 10240,
+          "pricePerGb": 0.085,
+          "label": "First 10 TB / mo"
+        },
+        {
+          "upToGb": 51200,
+          "pricePerGb": 0.08,
+          "label": "Next 40 TB / mo"
+        },
+        {
+          "upToGb": 153600,
+          "pricePerGb": 0.06,
+          "label": "Next 100 TB / mo"
+        },
+        {
+          "upToGb": null,
+          "pricePerGb": 0.04,
+          "label": "Over 150 TB / mo"
+        }
       ],
       "classAOpsPer10k": 0.05,
       "classBOpsPer10k": 0.01,
@@ -308,13 +340,25 @@
       "provider": "Google Cloud",
       "service": "Google Cloud Storage (Standard)",
       "region": "US Regional (us-east1)",
-      "storagePerGbMonth": 0.020,
+      "storagePerGbMonth": 0.02,
       "freeStorageGb": 5,
       "freeEgressGb": 100,
       "egressTiers": [
-        { "upToGb": 1024, "pricePerGb": 0.12, "label": "0 – 1 TB / mo" },
-        { "upToGb": 10240, "pricePerGb": 0.11, "label": "1 – 10 TB / mo" },
-        { "upToGb": null, "pricePerGb": 0.08, "label": "Over 10 TB / mo" }
+        {
+          "upToGb": 1024,
+          "pricePerGb": 0.12,
+          "label": "0 – 1 TB / mo"
+        },
+        {
+          "upToGb": 10240,
+          "pricePerGb": 0.11,
+          "label": "1 – 10 TB / mo"
+        },
+        {
+          "upToGb": null,
+          "pricePerGb": 0.08,
+          "label": "Over 10 TB / mo"
+        }
       ],
       "classAOpsPer10k": 0.05,
       "classBOpsPer10k": 0.004,
@@ -329,10 +373,26 @@
       "freeStorageGb": 0,
       "freeEgressGb": 100,
       "egressTiers": [
-        { "upToGb": 10240, "pricePerGb": 0.087, "label": "First 10 TB / mo" },
-        { "upToGb": 51200, "pricePerGb": 0.083, "label": "Next 40 TB / mo" },
-        { "upToGb": 153600, "pricePerGb": 0.07, "label": "Next 100 TB / mo" },
-        { "upToGb": null, "pricePerGb": 0.05, "label": "Over 150 TB / mo" }
+        {
+          "upToGb": 10240,
+          "pricePerGb": 0.087,
+          "label": "First 10 TB / mo"
+        },
+        {
+          "upToGb": 51200,
+          "pricePerGb": 0.083,
+          "label": "Next 40 TB / mo"
+        },
+        {
+          "upToGb": 153600,
+          "pricePerGb": 0.07,
+          "label": "Next 100 TB / mo"
+        },
+        {
+          "upToGb": null,
+          "pricePerGb": 0.05,
+          "label": "Over 150 TB / mo"
+        }
       ],
       "classAOpsPer10k": 0.065,
       "classBOpsPer10k": 0.005,
@@ -347,7 +407,11 @@
       "freeStorageGb": 10,
       "freeEgressGb": 0,
       "egressTiers": [
-        { "upToGb": null, "pricePerGb": 0.00, "label": "Unlimited Zero Egress ($0/GB)" }
+        {
+          "upToGb": null,
+          "pricePerGb": 0,
+          "label": "Unlimited Zero Egress ($0/GB)"
+        }
       ],
       "classAOpsPer10k": 0.045,
       "classBOpsPer10k": 0.0036,
@@ -362,10 +426,14 @@
       "freeStorageGb": 10,
       "freeEgressGb": 0,
       "egressTiers": [
-        { "upToGb": null, "pricePerGb": 0.01, "label": "Free up to 3x stored data, $0.01/GB excess" }
+        {
+          "upToGb": null,
+          "pricePerGb": 0.01,
+          "label": "Free up to 3x stored data, $0.01/GB excess"
+        }
       ],
       "freeEgressStorageMultiplier": 3,
-      "classAOpsPer10k": 0.00,
+      "classAOpsPer10k": 0,
       "classBOpsPer10k": 0.004,
       "notes": "Free monthly egress up to 3x average monthly storage (or 100% free via Bandwidth Alliance CDN)."
     }
@@ -378,14 +446,14 @@
       "storagePerGbMonth": 0.33,
       "baseMonthly": 0,
       "readUnitsPer1M": 8.25,
-      "writeUnitsPer1M": 2.00,
+      "writeUnitsPer1M": 2,
       "notes": "$0.33/GB-month indexed vector storage + pay-per-query read/write units."
     },
     {
       "id": "qdrant-cloud",
       "provider": "Qdrant",
       "name": "Qdrant Cloud (Managed HNSW RAM)",
-      "storagePerGbMonth": 3.50,
+      "storagePerGbMonth": 3.5,
       "baseMonthly": 25,
       "readUnitsPer1M": 0,
       "writeUnitsPer1M": 0,
@@ -407,8 +475,8 @@
       "name": "turbopuffer (Object-Storage Native)",
       "storagePerGbMonth": 0.04,
       "baseMonthly": 0,
-      "readUnitsPer1M": 1.60,
-      "writeUnitsPer1M": 0.50,
+      "readUnitsPer1M": 1.6,
+      "writeUnitsPer1M": 0.5,
       "notes": "SSD-cached object-storage vector search optimized for multi-million vector scale."
     }
   ]

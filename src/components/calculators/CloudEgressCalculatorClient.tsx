@@ -19,6 +19,7 @@ import {
   formatCurrency,
   pricingData,
 } from "@/lib/pricing";
+import { siteConfig } from "@/lib/site-config";
 
 type DataUnit = "GB" | "TB";
 type SortCol = "service" | "storage" | "egress" | "monthly" | "annual" | "vsR2";
@@ -330,7 +331,7 @@ export function CloudEgressCalculatorClient({
       "Annual Savings Using Cloudflare R2 ($)",
     ];
     const meta = [
-      `# CloudTokenCalc Cloud Storage & Egress Export — verified ${pricingData.lastUpdated}`,
+      `# ${siteConfig.name} (${siteConfig.domain}) Cloud Storage & Egress Export — verified ${pricingData.lastUpdated}`,
       `# Stored: ${storageVal} ${storageUnit} (${storageGb.toFixed(0)} GB); Egress: ${egressVal} ${egressUnit}/mo (${monthlyEgressGb.toFixed(0)} GB); Writes: ${writeRequests}/mo; Reads: ${readRequests}/mo`,
     ];
     const rows = sortedTableRows.map((r) =>
