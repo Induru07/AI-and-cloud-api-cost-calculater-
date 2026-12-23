@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-14",
+  "lastUpdated": "2026-12-23",
   "llmModels": [
     {
       "id": "openai-gpt-4o",
@@ -138,10 +138,10 @@
       "provider": "DeepSeek",
       "name": "DeepSeek-V3 (deepseek-chat)",
       "category": "Open-Weights Flagship",
-      "inputPer1M": 0.32,
-      "cachedInputPer1M": 0.08288,
-      "outputPer1M": 0.89,
-      "contextWindow": 163840,
+      "inputPer1M": 0.2574,
+      "cachedInputPer1M": 0.06667,
+      "outputPer1M": 1.0287,
+      "contextWindow": 128000,
       "batchDiscountPercent": 50,
       "notes": "Automatic disk KV context caching; off-peak discounts up to 50%."
     },
