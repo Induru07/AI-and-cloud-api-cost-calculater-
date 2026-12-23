@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -60,6 +61,35 @@ const CALCULATOR_CARDS = [
     sampleMetric: "S3 vs. R2 vs. B2 Savings",
   },
 ];
+
+export function generateMetadata(): Metadata {
+  const title = `${siteConfig.name} — Free AI, LLM Token & Cloud Egress Cost Calculator Hub`;
+  const description =
+    "Compare OpenAI, Anthropic Claude, Google Gemini, DeepSeek, and Llama API token pricing alongside RAG embedding budgets and AWS S3, Cloudflare R2, and Backblaze B2 egress costs.";
+
+  return {
+    title: {
+      absolute: title,
+    },
+    description,
+    alternates: {
+      canonical: siteConfig.url,
+    },
+    openGraph: {
+      title,
+      description,
+      url: siteConfig.url,
+      siteName: siteConfig.name,
+      type: "website",
+      locale: "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  };
+}
 
 export default function HomePage() {
   const jsonLd = {

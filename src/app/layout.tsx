@@ -39,9 +39,6 @@ export const metadata: Metadata = {
     description:
       "Compare LLM token pricing, prompt caching discounts, RAG vector budgets, and cloud bandwidth egress.",
   },
-  alternates: {
-    canonical: "/",
-  },
 };
 
 const themeInitScript = `
